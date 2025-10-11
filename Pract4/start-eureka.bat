@@ -1,4 +1,5 @@
 @echo off
 echo Starting Eureka Server...
-java -jar target/pr3-0.0.1-SNAPSHOT.jar --spring.profiles.active=eureka --spring.config.name=application-eureka
+cd eureka-server
+java -jar target/eureka-server-0.0.1-SNAPSHOT.jar
 pause
