@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя - MusicCloud</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        :root {
+            --spotify-black: #000000;
+            --spotify-dark-gray: #1a1a1a;
+            --spotify-gray: #2a2a2a;
+            --spotify-light-gray: #b3b3b3;
+            --spotify-green: #1a8c4a;
+            --spotify-green-hover: #1db954;
+            --spotify-white: #ffffff;
+        }
+
+        * {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: var(--spotify-black) !important;
+            background: var(--spotify-black) !important;
+            color: var(--spotify-white) !important;
+            min-height: 100vh !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Принудительно переопределяем все возможные стили body */
+        body,
+        html,
+        body.body,
+        html.html {
+            background-color: var(--spotify-black) !important;
+            background: var(--spotify-black) !important;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--spotify-black) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            padding: 1rem 0 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1000 !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3),
+                        0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Принудительно переопределяем все возможные стили навигации */
+        nav.navbar,
+        .navbar.navbar-expand-lg,
+        .navbar.navbar-dark,
+        .navbar.bg-dark,
+        header,
+        .header {
+            background-color: var(--spotify-black) !important;
+            background: var(--spotify-black) !important;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--spotify-white);
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: var(--spotify-white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--spotify-white);
+        }
+
+        .nav-user a,
+        .nav-user-link {
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-user a:hover,
+        .nav-user-link:hover {
+            color: var(--spotify-white);
+        }
+
+        .nav-avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--spotify-green);
+            color: var(--spotify-white);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+
+
+        .profile-container {
+            background-color: var(--spotify-dark-gray);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--spotify-gray);
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--spotify-green) 0%, var(--spotify-green-hover) 50%, var(--spotify-green) 100%);
+            color: var(--spotify-white);
+            border-radius: 20px 20px 0 0;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--spotify-white);
+            text-transform: uppercase;
+            margin: 0 auto 1rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .info-card {
+            background-color: var(--spotify-gray);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--spotify-gray);
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--spotify-light-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            color: var(--spotify-white);
+            margin-top: 0.25rem;
+        }
+
+        .subscription-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .subscription-free {
+            background: var(--spotify-green);
+            color: var(--spotify-white);
+        }
+
+        .subscription-premium {
+            background: var(--spotify-green-hover);
+            color: var(--spotify-white);
+        }
+
+        .subscription-family {
+            background: var(--spotify-gray);
+            color: var(--spotify-white);
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            background: rgba(26, 140, 74, 0.2);
+            color: var(--spotify-green);
+            border: 1px solid var(--spotify-green);
+            margin-right: 0.5rem;
+        }
+
+        .info-value .text-muted {
+            color: var(--spotify-light-gray);
+            font-style: italic;
+        }
+
+        .btn-spotify {
+            background-color: var(--spotify-green);
+            border: none;
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            color: var(--spotify-white);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 1rem;
+        }
+
+        .btn-spotify:hover {
+            background-color: var(--spotify-green-hover);
+            transform: scale(1.05);
+        }
+
+        .btn-outline-spotify {
+            background-color: transparent;
+            border: 2px solid var(--spotify-green);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            color: var(--spotify-green);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-spotify:hover {
+            background-color: var(--spotify-green);
+            color: var(--spotify-white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .col-md-6 {
+            flex: 1;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .fw-bold {
+            font-weight: 700;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+
+        .mt-4 {
+            margin-top: 1.5rem;
+        }
+
+        .p-4 {
+            padding: 1.5rem;
+        }
+
+        .text-success {
+            color: var(--spotify-green);
+        }
+
+        .text-danger {
+            color: #e22134;
+        }
+
+        .me-1 {
+            margin-right: 0.25rem;
+        }
+
+        .me-3 {
+            margin-right: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .row {
+                flex-direction: column;
+            }
+
+            .profile-container {
+                margin: 1rem;
+            }
+
+            .btn-spotify {
+                margin-right: 0;
+                margin-bottom: 1rem;
+                display: block;
+                text-align: center;
+            }
+
+            .btn-outline-spotify {
+                display: block;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="navbar-brand" href="/">
+                🎵 MusicCloud
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/music">Музыка</a></li>
+                <li><a href="/news">Новости</a></li>
+            </ul>
+            
+            <div class="nav-user">
+                <a th:href="@{/profile}" class="nav-user-link">
+                    <span class="nav-avatar" th:text="${#strings.substring(currentUser?.username, 0, 1)}">U</span>
+                    <span th:text="${currentUser?.username}">Пользователь</span>
+                </a>
+                <form th:action="@{/auth/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="nav-user-link" style="background: none; border: none;">
+                        🚪 Выйти
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-container">
+            <!-- Проверка аутентификации -->
+            <div th:if="${!isAuthenticated}" class="text-center p-4">
+                <div class="info-card">
+                    <h3 class="fw-bold mb-3">Добро пожаловать!</h3>
+                    <p class="mb-4" th:text="${message}">Для полного доступа к профилю необходимо войти в систему</p>
+                    <a href="/auth/login" class="btn-spotify">Войти в систему</a>
+                    <a href="/auth/register" class="btn-outline-spotify">Зарегистрироваться</a>
+                </div>
+            </div>
+            
+            <!-- Профиль для аутентифицированных пользователей -->
+            <div th:if="${isAuthenticated}">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar" th:text="${#strings.substring(currentUser?.username, 0, 1)}">
+                        U
+                    </div>
+                    <h2 class="fw-bold mb-2" th:text="${displayName}">Имя пользователя</h2>
+                    <p class="mb-0" th:text="${currentUser?.email}">email@example.com</p>
+                </div>
+
+            <!-- Profile Content -->
+            <div class="p-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Имя пользователя</div>
+                            <div class="info-value" th:text="${currentUser?.username}">username</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Email</div>
+                            <div class="info-value" th:text="${currentUser?.email}">email@example.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Имя</div>
+                            <div class="info-value">
+                                <span th:if="${currentUser?.firstName != null and !currentUser?.firstName.isEmpty()}" 
+                                      th:text="${currentUser?.firstName}">Имя</span>
+                                <span th:if="${currentUser?.firstName == null or currentUser?.firstName.isEmpty()}" 
+                                      class="text-muted">Не указано</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Фамилия</div>
+                            <div class="info-value">
+                                <span th:if="${currentUser?.lastName != null and !currentUser?.lastName.isEmpty()}" 
+                                      th:text="${currentUser?.lastName}">Фамилия</span>
+                                <span th:if="${currentUser?.lastName == null or currentUser?.lastName.isEmpty()}" 
+                                      class="text-muted">Не указано</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Роль</div>
+                            <div class="info-value">
+                                <span th:each="role : ${currentUser?.roles}" 
+                                      th:text="${role.name()}" 
+                                      class="role-badge">USER</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Тип подписки</div>
+                            <div class="info-value">
+                                <span th:if="${currentUser?.subscriptionType?.name() == 'FREE'}" 
+                                      class="subscription-badge subscription-free">Бесплатная</span>
+                                <span th:if="${currentUser?.subscriptionType?.name() == 'PREMIUM'}" 
+                                      class="subscription-badge subscription-premium">Премиум</span>
+                                <span th:if="${currentUser?.subscriptionType?.name() == 'FAMILY'}" 
+                                      class="subscription-badge subscription-family">Семейная</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-label">Дата регистрации</div>
+                            <div class="info-value" th:text="${#temporals.format(currentUser?.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2024 12:00</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            </div> <!-- Конец блока для аутентифицированных пользователей -->
+        </div>
+    </div>
+
+</body>
+</html>

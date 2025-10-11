@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - MusicCloud</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Circular+Std:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        :root {
+            --spotify-black: #000000;
+            --spotify-dark-gray: #1a1a1a;
+            --spotify-gray: #2a2a2a;
+            --spotify-light-gray: #b3b3b3;
+            --spotify-green: #1a8c4a;
+            --spotify-green-hover: #1db954;
+            --spotify-white: #ffffff;
+            --input-bg: #ffffff;
+            --input-border: #e0e0e0;
+            --input-focus-border: #1a8c4a;
+        }
+
+        * {
+            font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: var(--spotify-black) !important;
+            background: var(--spotify-black) !important;
+            color: var(--spotify-white) !important;
+            min-height: 100vh !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 2rem 0 !important;
+            margin: 0 !important;
+        }
+
+        body,
+        html,
+        body.body,
+        html.html {
+            background-color: var(--spotify-black) !important;
+            background: var(--spotify-black) !important;
+        }
+
+        .register-container {
+            background-color: var(--spotify-dark-gray);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 
+                        0 8px 25px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            width: 100%;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: var(--spotify-white);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            background-color: var(--input-bg);
+            border: 2px solid var(--input-border);
+            color: #333333;
+            border-radius: 12px;
+            padding: 1rem;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control:focus {
+            background-color: var(--input-bg);
+            border-color: var(--input-focus-border);
+            color: #333333;
+            box-shadow: 0 0 0 3px rgba(26, 140, 74, 0.2),
+                        0 4px 12px rgba(0, 0, 0, 0.15);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        .form-control:hover {
+            border-color: var(--spotify-green);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: #999999;
+        }
+
+        .btn-register {
+            background-color: var(--spotify-green);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            width: 100%;
+            color: var(--spotify-white);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26, 140, 74, 0.3);
+        }
+
+        .btn-register:hover {
+            background-color: var(--spotify-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 140, 74, 0.4);
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            background-color: #e22134;
+            color: var(--spotify-white);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-decoration-none {
+            color: var(--spotify-green);
+            text-decoration: none;
+        }
+
+        .text-decoration-none:hover {
+            color: var(--spotify-green-hover);
+        }
+
+        .mb-3 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mt-4 {
+            margin-top: 1.5rem;
+        }
+
+        .fw-bold {
+            font-weight: 700;
+        }
+
+        .fa-3x {
+            font-size: 3rem;
+        }
+
+        .me-2 {
+            margin-right: 0.5rem;
+        }
+
+        .form-text {
+            color: var(--spotify-light-gray);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .col-md-6 {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                flex-direction: column;
+            }
+            
+            .register-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="text-center mb-4">
+            <i class="fas fa-music fa-3x mb-3" style="color: var(--spotify-green);"></i>
+            <h2 class="fw-bold" style="color: var(--spotify-white);">Регистрация</h2>
+            <p style="color: var(--spotify-light-gray);">Создайте аккаунт в MusicCloud</p>
+        </div>
+
+        <!-- Сообщения об ошибках -->
+        <div th:if="${errorMessage}" class="alert" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <form th:action="@{/auth/register}" method="post" th:object="${registerRequest}" novalidate>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="firstName" class="form-label">
+                            <i class="fas fa-user me-2"></i>Имя
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="firstName" 
+                               th:field="*{firstName}"
+                               placeholder="Введите имя">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="lastName" class="form-label">
+                            <i class="fas fa-user me-2"></i>Фамилия
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="lastName" 
+                               th:field="*{lastName}"
+                               placeholder="Введите фамилию">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    <i class="fas fa-at me-2"></i>Имя пользователя *
+                </label>
+                <input type="text" 
+                       class="form-control" 
+                       id="username" 
+                       th:field="*{username}"
+                       placeholder="Введите имя пользователя"
+                       required>
+                <div class="form-text">Имя пользователя должно содержать от 3 до 50 символов</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    <i class="fas fa-envelope me-2"></i>Email *
+                </label>
+                <input type="email" 
+                       class="form-control" 
+                       id="email" 
+                       th:field="*{email}"
+                       placeholder="Введите email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    <i class="fas fa-lock me-2"></i>Пароль *
+                </label>
+                <input type="password" 
+                       class="form-control" 
+                       id="password" 
+                       th:field="*{password}"
+                       placeholder="Введите пароль"
+                       required>
+                <div class="form-text">Пароль должен содержать от 6 до 100 символов</div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">
+                    <i class="fas fa-lock me-2"></i>Подтверждение пароля *
+                </label>
+                <input type="password" 
+                       class="form-control" 
+                       id="confirmPassword" 
+                       th:field="*{confirmPassword}"
+                       placeholder="Подтвердите пароль"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="role" class="form-label">
+                    <i class="fas fa-user-tag me-2"></i>Роль *
+                </label>
+                <select class="form-control" 
+                        id="role" 
+                        th:field="*{role}"
+                        required>
+                    <option value="">Выберите роль</option>
+                    <option value="USER">Пользователь</option>
+                    <option value="MANAGER">Менеджер</option>
+                </select>
+                <div class="form-text">Выберите роль для вашего аккаунта</div>
+            </div>
+
+            <button type="submit" class="btn-register">
+                <i class="fas fa-user-plus me-2"></i>Зарегистрироваться
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p style="color: var(--spotify-light-gray);">Уже есть аккаунт? 
+                <a th:href="@{/auth/login}" class="text-decoration-none fw-bold">
+                    Войти
+                </a>
+            </p>
+            <a th:href="@{/}" class="text-decoration-none">
+                <i class="fas fa-arrow-left me-2"></i>Вернуться на главную
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

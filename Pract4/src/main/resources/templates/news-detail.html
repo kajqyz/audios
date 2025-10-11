@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${article.title} + ' - Новости музыки'">Детали новости - MusicCloud</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --spotify-black: #000000;
+            --spotify-dark-gray: #1a1a1a;
+            --spotify-gray: #2a2a2a;
+            --spotify-light-gray: #b3b3b3;
+            --spotify-green: #1a8c4a;
+            --spotify-green-hover: #1db954;
+            --spotify-white: #ffffff;
+        }
+
+        * {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: var(--spotify-black) !important;
+            background: var(--spotify-black) !important;
+            color: var(--spotify-white) !important;
+            line-height: 1.6 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--spotify-black) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            padding: 1rem 0 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1000 !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3),
+                        0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--spotify-white);
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: var(--spotify-white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--spotify-white);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-user-link {
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-user-link:hover {
+            color: var(--spotify-white);
+        }
+
+        .nav-avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--spotify-green);
+            color: var(--spotify-white);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--spotify-white);
+        }
+
+        .back-link i {
+            margin-right: 0.5rem;
+        }
+
+        .article-header {
+            margin-bottom: 2rem;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--spotify-white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--spotify-light-gray);
+            font-size: 0.9rem;
+        }
+
+        .article-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .article-date i {
+            color: var(--spotify-green);
+        }
+
+        .article-content {
+            background-color: var(--spotify-gray);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .article-text {
+            color: var(--spotify-white);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .article-source {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .source-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--spotify-light-gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .source-label i {
+            color: var(--spotify-green);
+        }
+
+        .source-link {
+            color: var(--spotify-green);
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+            transition: color 0.3s ease;
+        }
+
+        .source-link:hover {
+            color: var(--spotify-green-hover);
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 1.5rem;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="navbar-brand" href="/">
+                🎵 MusicCloud
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/music">Музыка</a></li>
+                <li><a href="/news" class="active">Новости</a></li>
+            </ul>
+            
+            <div th:if="${isAuthenticated}" class="nav-user">
+                <a th:href="@{/profile}" class="nav-user-link">
+                    <span class="nav-avatar" th:text="${#strings.substring(currentUser?.username, 0, 1)}">U</span>
+                    <span th:text="${currentUser?.username}">Пользователь</span>
+                </a>
+                <form th:action="@{/auth/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="nav-user-link" style="background: none; border: none;">
+                        🚪 Выйти
+                    </button>
+                </form>
+            </div>
+            
+            <div th:if="${!isAuthenticated}" class="nav-user">
+                <a href="/auth/login" class="nav-user-link">Войти</a>
+                <a href="/auth/register" class="nav-user-link">Регистрация</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <a href="/news" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Назад к новостям
+        </a>
+
+        <article class="article-header">
+            <h1 class="article-title" th:text="${article.title}">Заголовок новости</h1>
+            <div class="article-meta">
+                <div class="article-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span th:text="${#temporals.format(article.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2024 12:00</span>
+                </div>
+            </div>
+        </article>
+
+        <div class="article-content">
+            <div class="article-text" th:text="${article.detailedContent}">Подробное содержимое новости...</div>
+            
+            <!-- Ссылка на источник -->
+            <div th:if="${article.link != null and !#strings.isEmpty(article.link)}" class="article-source">
+                <div class="source-label">
+                    <i class="fas fa-external-link-alt"></i>
+                    Источник:
+                </div>
+                <a th:href="${article.link}" 
+                   th:text="${article.link}" 
+                   class="source-link" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    https://example.com/source
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

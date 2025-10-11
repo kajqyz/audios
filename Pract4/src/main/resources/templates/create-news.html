@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать новость - MusicCloud</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --spotify-black: #000000;
+            --spotify-dark-gray: #1a1a1a;
+            --spotify-gray: #2a2a2a;
+            --spotify-light-gray: #b3b3b3;
+            --spotify-green: #1a8c4a;
+            --spotify-green-hover: #1db954;
+            --spotify-white: #ffffff;
+        }
+
+        * {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: var(--spotify-black) !important;
+            background: var(--spotify-black) !important;
+            color: var(--spotify-white) !important;
+            line-height: 1.6 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--spotify-black) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            padding: 1rem 0 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1000 !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3),
+                        0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--spotify-white);
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: var(--spotify-white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--spotify-white);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-user-link {
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-user-link:hover {
+            color: var(--spotify-white);
+        }
+
+        .nav-avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--spotify-green);
+            color: var(--spotify-white);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--spotify-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--spotify-white);
+        }
+
+        .back-link i {
+            margin-right: 0.5rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--spotify-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--spotify-light-gray);
+            font-size: 1.1rem;
+        }
+
+        .form-container {
+            background-color: var(--spotify-gray);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: var(--spotify-white);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            background-color: var(--spotify-dark-gray);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--spotify-white);
+            border-radius: 8px;
+            padding: 1rem;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            border-color: var(--spotify-green);
+            box-shadow: 0 0 0 3px rgba(26, 140, 74, 0.2);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--spotify-light-gray);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+        }
+
+        textarea.form-control.detailed {
+            min-height: 200px;
+        }
+
+        .form-text {
+            color: var(--spotify-light-gray);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-primary {
+            background-color: var(--spotify-green);
+            color: var(--spotify-white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--spotify-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 140, 74, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--spotify-light-gray);
+            border: 1px solid var(--spotify-light-gray);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-right: 1rem;
+        }
+
+        .btn-secondary:hover {
+            color: var(--spotify-white);
+            border-color: var(--spotify-white);
+            transform: translateY(-2px);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .alert {
+            border-radius: 8px;
+            border: none;
+            background-color: #e22134;
+            color: var(--spotify-white);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background-color: var(--spotify-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="navbar-brand" href="/">
+                🎵 MusicCloud
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/music">Музыка</a></li>
+                <li><a href="/news" class="active">Новости</a></li>
+            </ul>
+            
+            <div class="nav-user">
+                <a th:href="@{/profile}" class="nav-user-link">
+                    <span class="nav-avatar" th:text="${#strings.substring(currentUser?.username, 0, 1)}">U</span>
+                    <span th:text="${currentUser?.username}">Пользователь</span>
+                </a>
+                <form th:action="@{/auth/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="nav-user-link" style="background: none; border: none;">
+                        🚪 Выйти
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <a href="/news" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Назад к новостям
+        </a>
+
+        <div class="page-header">
+            <h1 class="page-title">Создать новость</h1>
+            <p class="page-subtitle">Добавьте новую статью в раздел новостей</p>
+        </div>
+
+        <!-- Сообщения об ошибках -->
+        <div th:if="${errorMessage}" class="alert" role="alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${successMessage}"></span>
+        </div>
+
+        <div class="form-container">
+            <form th:action="@{/news/create}" method="post" th:object="${createNewsRequest}" novalidate>
+                <div class="form-group">
+                    <label for="title" class="form-label">
+                        <i class="fas fa-heading"></i> Заголовок *
+                    </label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="title" 
+                           th:field="*{title}"
+                           placeholder="Введите заголовок новости"
+                           required>
+                    <div class="form-text">Максимум 200 символов</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="content" class="form-label">
+                        <i class="fas fa-paragraph"></i> Краткое содержание *
+                    </label>
+                    <textarea class="form-control" 
+                              id="content" 
+                              th:field="*{content}"
+                              placeholder="Введите краткое содержание новости"
+                              required></textarea>
+                    <div class="form-text">Максимум 5000 символов</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="detailedContent" class="form-label">
+                        <i class="fas fa-file-text"></i> Подробное содержимое
+                    </label>
+                    <textarea class="form-control detailed" 
+                              id="detailedContent" 
+                              th:field="*{detailedContent}"
+                              placeholder="Введите подробное содержимое новости (опционально)"></textarea>
+                    <div class="form-text">Максимум 5000 символов. Если не указано, будет использовано краткое содержание.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="link" class="form-label">
+                        <i class="fas fa-link"></i> Ссылка на источник
+                    </label>
+                    <input type="url" 
+                           class="form-control" 
+                           id="link" 
+                           th:field="*{link}"
+                           placeholder="https://example.com/source">
+                    <div class="form-text">Опциональная ссылка на оригинальную статью</div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/news" class="btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Отмена
+                    </a>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Создать новость
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
